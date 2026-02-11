@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Music Player</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="default.css">
+<script src="https://kit.fontawesome.com/cea9cce1dc.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="player">
+
+<div class="left">
+
+<div class="disc-container">
+<svg class="progress-ring" width="240" height="240">
+<circle class="progress-bg" cx="120" cy="120" r="100"/>
+<circle class="progress" cx="120" cy="120" r="100"/>
+</svg>
+<div class="progress-dot" id="progressDot"></div>
+<img id="cover" class="cover">
+</div>
+
+<div class="controls">
+<button onclick="prev()"><i class="fas fa-step-backward"></i></button>
+<button onclick="playPause()" id="playBtn"><i class="fas fa-play"></i></button>
+<button onclick="next()"><i class="fas fa-step-forward"></i></button>
+</div>
+
+<div class="song-info">
+<h3 id="title"></h3>
+<p id="artist"></p>
+</div>
+
+<div class="equalizer">
+<div></div><div></div><div></div><div></div><div></div>
+</div>
+
+</div>
+
+<div class="right">
+<div class="playlist" id="playlist"></div>
+</div>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script src="songs-data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

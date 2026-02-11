@@ -1,0 +1,195 @@
+body{
+margin:0;
+background:#2b2e3c;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Segoe UI, sans-serif;
+}
+
+.player{
+width:800px;
+height:400px;
+background:linear-gradient(135deg,#0d1224,#171c34);
+border-radius:20px;
+box-shadow:0 30px 60px rgba(0,0,0,0.6);
+display:flex;
+color:white;
+overflow:hidden;
+}
+
+.left{
+flex:2;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+padding-top:30px;
+position:relative;
+}
+
+.right{
+flex:1;
+background:rgba(255,255,255,0.03);
+padding:20px 15px;
+overflow-y:auto;
+}
+
+.playlist-item{
+padding:12px;
+border-radius:10px;
+cursor:pointer;
+margin-bottom:8px;
+transition:0.3s;
+}
+
+.playlist-item:hover{
+background:rgba(255,77,184,0.15);
+transform:translateX(5px);
+}
+
+.playlist-item.active{
+background:rgba(255,77,184,0.25);
+}
+
+.disc-container{
+position:relative;
+width:240px;
+height:240px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.cover{
+position:absolute;
+width:170px;
+height:170px;
+border-radius:50%;
+object-fit:cover;
+box-shadow:0 0 40px rgba(255,77,184,0.7);
+}
+
+.cover.rotate{
+animation:spin 10s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+.progress-ring circle{
+fill:none;
+stroke-width:8;
+transform:rotate(-90deg);
+transform-origin:50% 50%;
+}
+
+.progress-bg{
+stroke:#2e3350;
+}
+
+.progress{
+stroke:#ff4db8;
+stroke-linecap:round;
+stroke-dasharray:628;
+stroke-dashoffset:628;
+filter:drop-shadow(0 0 12px #ff4db8);
+}
+
+.progress-dot{
+position:absolute;
+width:10px;
+height:10px;
+background:#ff4db8;
+border-radius:50%;
+box-shadow:0 0 15px #ff4db8;
+}
+
+.controls{
+margin-top:15px;
+display:flex;
+gap:50px;
+}
+
+.controls button{
+background:none;
+border:none;
+color:#ff4db8;
+font-size:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.controls button:hover{
+color:white;
+text-shadow:0 0 12px #ff4db8;
+}
+
+.song-info{
+margin-top:15px;
+text-align:center;
+min-height:60px;
+}
+
+.song-info h3{
+margin:0;
+font-size:22px;
+}
+
+.song-info p{
+margin-top:5px;
+color:#aaa;
+}
+
+.equalizer{
+position:absolute;
+bottom:20px;
+left:30px;
+display:flex;
+gap:6px;
+}
+
+.equalizer div{
+width:4px;
+background:#ff4db8;
+border-radius:4px;
+animation:equalize 1s infinite ease-in-out;
+}
+
+.equalizer div:nth-child(1){animation-delay:0s;}
+.equalizer div:nth-child(2){animation-delay:0.2s;}
+.equalizer div:nth-child(3){animation-delay:0.4s;}
+.equalizer div:nth-child(4){animation-delay:0.6s;}
+.equalizer div:nth-child(5){animation-delay:0.8s;}
+
+@keyframes equalize{
+0%,100%{height:8px;}
+50%{height:28px;}
+}
+
+
+/*scrollbar */
+/* SCROLLBAR - Webkit (Chrome, Edge, Safari) */
+
+.right::-webkit-scrollbar{
+width:8px;
+}
+
+.right::-webkit-scrollbar-track{
+background:transparent;
+}
+
+.right::-webkit-scrollbar-thumb{
+background:linear-gradient(180deg,#ff4db8,#a64dff);
+border-radius:10px;
+box-shadow:0 0 8px rgba(255,77,184,0.6);
+transition:0.3s;
+}
+
+.right::-webkit-scrollbar-thumb:hover{
+background:linear-gradient(180deg,#ff66cc,#c266ff);
+box-shadow:0 0 14px rgba(255,77,184,0.9);
+}

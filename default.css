@@ -1,0 +1,16 @@
+* {
+  box-sizing: border-box
+}
+
+body {
+
+  -webkit-app-region: drag;
+}
+
+button,
+input,
+textarea,
+select, svg, circle, audio, .playlist {
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+}
